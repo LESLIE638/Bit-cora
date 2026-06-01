@@ -133,11 +133,11 @@ export default function App() {
   useEffect(() => { saveAvisos(avisos); }, [avisos]);
 
   useEffect(() => {
-    if (usuario) {
-      const updated = trabajadores.find((t) => t.nombre === usuario.nombre);
-      if (updated) setUsuario(updated);
-    }
-  }, [trabajadores]);
+  if (usuario) {
+    const updated = trabajadores.find((t) => t.nombre === usuario.nombre);
+    if (updated) setUsuario(updated);
+  }
+}, [trabajadores, usuario]);
 
   const showToast = (msg, type = "ok") => {
     setToast({ msg, type });
